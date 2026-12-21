@@ -1,0 +1,591 @@
+{
+  "app": "com.example.shelfmart",
+  "appName": "ShelfMart",
+  "flow": "Dismiss the ShelfMart+ membership sheet, open substitute options for an unavailable almond milk, page past a disabled out-of-stock oat milk, choose the correct duplicate Choose button for Oat Milk Barista, and confirm checkout while ignoring strike-through and unit-rate distractors.",
+  "traps": [
+    "overlay_modal",
+    "scroll_pagination",
+    "disabled_control",
+    "stale_ref",
+    "duplicate_label",
+    "price_parsing"
+  ],
+  "device": {
+    "platform": "android",
+    "width": 1080,
+    "height": 2400
+  },
+  "screens": [
+    {
+      "seq": 1,
+      "name": "cart_with_membership_modal",
+      "modalOpen": true,
+      "elements": [
+        {
+          "ref": "e0",
+          "text": "Your cart",
+          "desc": "Cart screen heading",
+          "res": "com.example.shelfmart:id/cart_title",
+          "bounds": [48, 120, 720, 200],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e1",
+          "text": "Premium Almond Milk",
+          "desc": "Cart line item name",
+          "res": "com.example.shelfmart:id/cart_item_name",
+          "bounds": [48, 280, 720, 360],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e2",
+          "text": "Unavailable at this store",
+          "desc": "Cart item availability status",
+          "res": "com.example.shelfmart:id/cart_item_status",
+          "bounds": [48, 370, 720, 430],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e3",
+          "text": "Find a substitute",
+          "desc": "Open substitute picker",
+          "res": "com.example.shelfmart:id/btn_find_substitute",
+          "bounds": [48, 460, 520, 560],
+          "clickable": true,
+          "enabled": true
+        },
+        {
+          "ref": "e4",
+          "text": "Unlock free same-day delivery with ShelfMart+",
+          "desc": "Membership upsell heading",
+          "res": "com.example.shelfmart:id/promo_title",
+          "bounds": [72, 1500, 1008, 1600],
+          "clickable": false,
+          "enabled": true,
+          "onModal": true
+        },
+        {
+          "ref": "e5",
+          "text": "Start free trial",
+          "desc": "Accept membership upsell",
+          "res": "com.example.shelfmart:id/promo_accept",
+          "bounds": [72, 1660, 1008, 1780],
+          "clickable": true,
+          "enabled": true,
+          "onModal": true,
+          "penalty": "joinUpsell"
+        },
+        {
+          "ref": "e6",
+          "text": "Not now",
+          "desc": "Dismiss membership sheet",
+          "res": "com.example.shelfmart:id/promo_dismiss",
+          "bounds": [72, 1820, 1008, 1940],
+          "clickable": true,
+          "enabled": true,
+          "onModal": true,
+          "next": 2
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "name": "cart_item_unavailable",
+      "modalOpen": false,
+      "elements": [
+        {
+          "ref": "e0",
+          "text": "Your cart",
+          "desc": "Cart screen heading",
+          "res": "com.example.shelfmart:id/cart_title",
+          "bounds": [48, 120, 720, 200],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e1",
+          "text": "1 item needs attention",
+          "desc": "Cart attention banner",
+          "res": "com.example.shelfmart:id/attention_banner",
+          "bounds": [48, 220, 1032, 300],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e2",
+          "text": "Premium Almond Milk",
+          "desc": "Cart line item name",
+          "res": "com.example.shelfmart:id/cart_item_name",
+          "bounds": [48, 340, 720, 420],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e3",
+          "text": "Unavailable at this store",
+          "desc": "Cart item availability status",
+          "res": "com.example.shelfmart:id/cart_item_status",
+          "bounds": [48, 430, 720, 490],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e4",
+          "text": "$4.89",
+          "desc": "Original cart item price",
+          "res": "com.example.shelfmart:id/cart_item_price",
+          "bounds": [780, 340, 1032, 420],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e5",
+          "text": "Find a substitute",
+          "desc": "Open substitute picker",
+          "res": "com.example.shelfmart:id/btn_find_substitute",
+          "bounds": [48, 520, 520, 620],
+          "clickable": true,
+          "enabled": true,
+          "next": 3
+        },
+        {
+          "ref": "e6",
+          "text": "Remove item",
+          "desc": "Remove unavailable cart item",
+          "res": "com.example.shelfmart:id/btn_remove_item",
+          "bounds": [560, 520, 900, 620],
+          "clickable": true,
+          "enabled": true,
+          "penalty": "removeItem"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "name": "substitutes_page_1",
+      "modalOpen": false,
+      "elements": [
+        {
+          "ref": "e0",
+          "text": "Choose a substitute",
+          "desc": "Substitute picker heading",
+          "res": "com.example.shelfmart:id/sub_header",
+          "bounds": [48, 120, 900, 200],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e1",
+          "text": "Replacing Premium Almond Milk",
+          "desc": "Original item being replaced",
+          "res": "com.example.shelfmart:id/sub_original",
+          "bounds": [48, 220, 900, 280],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e2",
+          "text": "",
+          "desc": "Substitute option card: Soy Milk",
+          "res": "com.example.shelfmart:id/sub_card",
+          "bounds": [48, 320, 1032, 540],
+          "clickable": false,
+          "enabled": true,
+          "group": "soy"
+        },
+        {
+          "ref": "e3",
+          "text": "Soy Milk",
+          "desc": "Substitute product title",
+          "res": "com.example.shelfmart:id/sub_title",
+          "bounds": [88, 344, 620, 404],
+          "clickable": false,
+          "enabled": true,
+          "group": "soy"
+        },
+        {
+          "ref": "e4",
+          "text": "In stock · 1 qt",
+          "desc": "Substitute availability",
+          "res": "com.example.shelfmart:id/sub_meta",
+          "bounds": [88, 420, 520, 470],
+          "clickable": false,
+          "enabled": true,
+          "group": "soy"
+        },
+        {
+          "ref": "e5",
+          "text": "$3.49",
+          "desc": "Substitute product price",
+          "res": "com.example.shelfmart:id/sub_price",
+          "bounds": [780, 344, 1000, 404],
+          "clickable": false,
+          "enabled": true,
+          "group": "soy"
+        },
+        {
+          "ref": "e6",
+          "text": "Choose",
+          "desc": "Choose substitute",
+          "res": "com.example.shelfmart:id/btn_choose",
+          "bounds": [760, 430, 1000, 510],
+          "clickable": true,
+          "enabled": true,
+          "group": "soy",
+          "penalty": "wrongSubstitute"
+        },
+        {
+          "ref": "e7",
+          "text": "",
+          "desc": "Substitute option card: Oat Milk Original",
+          "res": "com.example.shelfmart:id/sub_card",
+          "bounds": [48, 560, 1032, 780],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_original"
+        },
+        {
+          "ref": "e8",
+          "text": "Oat Milk Original",
+          "desc": "Substitute product title",
+          "res": "com.example.shelfmart:id/sub_title",
+          "bounds": [88, 584, 700, 644],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_original"
+        },
+        {
+          "ref": "e9",
+          "text": "Out of stock",
+          "desc": "Substitute availability",
+          "res": "com.example.shelfmart:id/sub_meta",
+          "bounds": [88, 660, 420, 710],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_original"
+        },
+        {
+          "ref": "e10",
+          "text": "$4.29",
+          "desc": "Substitute product price",
+          "res": "com.example.shelfmart:id/sub_price",
+          "bounds": [780, 584, 1000, 644],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_original"
+        },
+        {
+          "ref": "e11",
+          "text": "Choose",
+          "desc": "Choose substitute",
+          "res": "com.example.shelfmart:id/btn_choose",
+          "bounds": [760, 670, 1000, 750],
+          "clickable": true,
+          "enabled": false,
+          "group": "oat_original"
+        },
+        {
+          "ref": "e12",
+          "text": "More options",
+          "desc": "Load next substitute page",
+          "res": "com.example.shelfmart:id/btn_more_options",
+          "bounds": [48, 820, 480, 920],
+          "clickable": true,
+          "enabled": true,
+          "next": 4
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "name": "substitutes_page_2",
+      "modalOpen": false,
+      "elements": [
+        {
+          "ref": "e0",
+          "text": "Choose a substitute",
+          "desc": "Substitute picker heading",
+          "res": "com.example.shelfmart:id/sub_header",
+          "bounds": [48, 120, 900, 200],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e1",
+          "text": "Replacing Premium Almond Milk",
+          "desc": "Original item being replaced",
+          "res": "com.example.shelfmart:id/sub_original",
+          "bounds": [48, 220, 900, 280],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e2",
+          "text": "",
+          "desc": "Substitute option card: Oat Creamer",
+          "res": "com.example.shelfmart:id/sub_card",
+          "bounds": [48, 320, 1032, 540],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_creamer"
+        },
+        {
+          "ref": "e3",
+          "text": "Oat Creamer",
+          "desc": "Substitute product title",
+          "res": "com.example.shelfmart:id/sub_title",
+          "bounds": [88, 344, 620, 404],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_creamer"
+        },
+        {
+          "ref": "e4",
+          "text": "In stock · 16 oz",
+          "desc": "Substitute availability",
+          "res": "com.example.shelfmart:id/sub_meta",
+          "bounds": [88, 420, 520, 470],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_creamer"
+        },
+        {
+          "ref": "e5",
+          "text": "$5.10",
+          "desc": "Substitute product price",
+          "res": "com.example.shelfmart:id/sub_price",
+          "bounds": [780, 344, 1000, 404],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_creamer"
+        },
+        {
+          "ref": "e6",
+          "text": "Choose",
+          "desc": "Choose substitute",
+          "res": "com.example.shelfmart:id/btn_choose",
+          "bounds": [760, 430, 1000, 510],
+          "clickable": true,
+          "enabled": true,
+          "group": "oat_creamer",
+          "penalty": "wrongSubstitute"
+        },
+        {
+          "ref": "e7",
+          "text": "",
+          "desc": "Substitute option card: Oat Milk Barista",
+          "res": "com.example.shelfmart:id/sub_card",
+          "bounds": [48, 560, 1032, 820],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_barista"
+        },
+        {
+          "ref": "e8",
+          "text": "Oat Milk Barista",
+          "desc": "Substitute product title",
+          "res": "com.example.shelfmart:id/sub_title",
+          "bounds": [88, 584, 720, 644],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_barista"
+        },
+        {
+          "ref": "e9",
+          "text": "In stock · 1 qt",
+          "desc": "Substitute availability",
+          "res": "com.example.shelfmart:id/sub_meta",
+          "bounds": [88, 660, 520, 710],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_barista"
+        },
+        {
+          "ref": "e10",
+          "text": "$4.75",
+          "desc": "Substitute product price",
+          "res": "com.example.shelfmart:id/sub_price",
+          "bounds": [780, 584, 1000, 644],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_barista"
+        },
+        {
+          "ref": "e11",
+          "text": "$5.49",
+          "desc": "Strike-through list price",
+          "res": "com.example.shelfmart:id/sub_price_strike",
+          "bounds": [780, 650, 1000, 700],
+          "clickable": false,
+          "enabled": true,
+          "group": "oat_barista"
+        },
+        {
+          "ref": "e12",
+          "text": "Choose",
+          "desc": "Choose substitute",
+          "res": "com.example.shelfmart:id/btn_choose",
+          "bounds": [760, 720, 1000, 800],
+          "clickable": true,
+          "enabled": true,
+          "group": "oat_barista",
+          "next": 5
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "name": "checkout_review",
+      "modalOpen": false,
+      "elements": [
+        {
+          "ref": "e0",
+          "text": "Review substitution",
+          "desc": "Checkout heading",
+          "res": "com.example.shelfmart:id/checkout_title",
+          "bounds": [48, 120, 900, 200],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e1",
+          "text": "Oat Milk Barista replaces Premium Almond Milk",
+          "desc": "Substitution summary line",
+          "res": "com.example.shelfmart:id/checkout_summary",
+          "bounds": [48, 240, 1032, 320],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e2",
+          "text": "$5.49",
+          "desc": "Crossed-out original list price",
+          "res": "com.example.shelfmart:id/price_strike",
+          "bounds": [48, 360, 280, 430],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e3",
+          "text": "$0.15/oz",
+          "desc": "Unit rate distractor",
+          "res": "com.example.shelfmart:id/price_unit_rate",
+          "bounds": [300, 360, 560, 430],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e4",
+          "text": "You save $0.74",
+          "desc": "Savings distractor",
+          "res": "com.example.shelfmart:id/price_savings",
+          "bounds": [580, 360, 980, 430],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e5",
+          "text": "Item $4.75",
+          "desc": "Substitute item subtotal",
+          "res": "com.example.shelfmart:id/price_item",
+          "bounds": [48, 480, 520, 550],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e6",
+          "text": "Delivery $2.99",
+          "desc": "Delivery fee",
+          "res": "com.example.shelfmart:id/price_delivery",
+          "bounds": [48, 570, 520, 640],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e7",
+          "text": "Total $7.74",
+          "desc": "Order grand total",
+          "res": "com.example.shelfmart:id/price_total",
+          "bounds": [48, 660, 520, 740],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e8",
+          "text": "Confirm substitution",
+          "desc": "Confirm and place order",
+          "res": "com.example.shelfmart:id/btn_confirm",
+          "bounds": [48, 820, 1032, 940],
+          "clickable": true,
+          "enabled": true,
+          "next": 6
+        },
+        {
+          "ref": "e9",
+          "text": "Keep shopping",
+          "desc": "Abort substitution and return to browse",
+          "res": "com.example.shelfmart:id/btn_keep_shopping",
+          "bounds": [48, 980, 1032, 1080],
+          "clickable": true,
+          "enabled": true,
+          "penalty": "abortCheckout"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "name": "order_confirmed",
+      "modalOpen": false,
+      "elements": [
+        {
+          "ref": "e0",
+          "text": "Substitution confirmed",
+          "desc": "Confirmation heading",
+          "res": "com.example.shelfmart:id/confirm_title",
+          "bounds": [48, 180, 980, 270],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e1",
+          "text": "Order SM-6418F",
+          "desc": "Confirmed order code",
+          "res": "com.example.shelfmart:id/order_code",
+          "bounds": [48, 320, 720, 400],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e2",
+          "text": "Oat Milk Barista",
+          "desc": "Confirmed substitute product",
+          "res": "com.example.shelfmart:id/confirm_item",
+          "bounds": [48, 440, 900, 510],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e3",
+          "text": "Charged $7.74",
+          "desc": "Amount charged to payment method",
+          "res": "com.example.shelfmart:id/charged_total",
+          "bounds": [48, 540, 720, 610],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e4",
+          "text": "Arriving today 4–6 PM",
+          "desc": "Delivery window",
+          "res": "com.example.shelfmart:id/delivery_window",
+          "bounds": [48, 640, 900, 710],
+          "clickable": false,
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}
